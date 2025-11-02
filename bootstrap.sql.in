@@ -2,7 +2,9 @@ create database @APPNAME@_development;
 create database @APPNAME@_test;
 create user @APPNAME@_development encrypted password '@DBPASSWORD@';
 create user postgres encrypted password '@DBPASSWORD@';
-alter role @APPNAME@_development with createdb;
+ALTER USER @APPNAME@_development CREATEDB;
+GRANT create,connect ON DATABASE @APPNAME@_development TO @APPNAME@_development;
+GRANT ALL ON SCHEMA public TO @APPNAME@_development;
 alter database @APPNAME@_test OWNER TO @APPNAME@_development;
 \connect @APPNAME@_development
 alter schema public OWNER TO @APPNAME@_development;
