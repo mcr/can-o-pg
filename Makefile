@@ -9,7 +9,6 @@ SCRIPTDIR=vendor/plugins/can-o-pg
 PSQL=${POSTBIN}/psql
 PG_DUMP=${POSTBIN}/pg_dump
 PG_RESTORE=${POSTBIN}/pg_restore
-POSTMASTER=${POSTBIN}/postmaster
 INITDB=${POSTBIN}/initdb
 PG_CTL=${POSTBIN}/pg_ctl
 TCPIP=-h ''
@@ -51,6 +50,7 @@ export OUTFILE
 SYSTEMPORT=$(shell ${SCRIPTDIR}/portnum.sh )
 POSTBIN?=$(shell ${SCRIPTDIR}/findpgsql.sh )
 SYSTEMURL?=http://localhost:${SYSTEMPORT}/
+POSTMASTER=$(shell if [ -x ${POSTBIN}/postgres ]; then echo ${POSTBIN}/postgres; elif [ -x ${POSTBIN}/postmaster ]; then echo ${POSTBIN}/postmaster; else echo WHERE IS POSTGRES server; fi; )
 
 all:: ${DBPATH}/postmaster.pid ${DATABASEYML}
 
@@ -187,6 +187,7 @@ showconfig:
 	@echo TOP=${TOP}
 	@echo RUNDIR=${RUNDIR}
 	@echo POSTBIN=${POSTBIN}
+	@echo POSTMASTER=${POSTMASTER}
 	@echo APPNAME=${APPNAME}
 	@echo SCRIPTDIR=${SCRIPTDIR}
 	@echo APACHE2_MODDIR=${APACHE2_MODDIR}
